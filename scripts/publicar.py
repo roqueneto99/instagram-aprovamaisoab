@@ -109,6 +109,8 @@ def validar(pasta, post):
         return
     imagens = post.get("imagens") or []
     legenda = post.get("legenda", "")
+    if post.get("tipo") == "story" and len(imagens) != 1:
+        raise ErroPost("story de imagem precisa de exatamente 1 JPEG")
     if not 1 <= len(imagens) <= 10:
         raise ErroPost(f"precisa de 1 a 10 imagens, tem {len(imagens)}")
     for nome in imagens:
@@ -139,6 +141,13 @@ def publicar(pasta, post):
         return media_id, link
 
     urls = [_escolher_url(bases, f"{rel}/{nome}") for nome in post["imagens"]]
+
+    if post.get("tipo") == "story":
+        criacao = _criar_item(ig, image_url=urls[0], media_type="STORIES")
+        _aguardar_pronto(criacao)
+        media_id = _api("POST", f"{ig}/media_publish", creation_id=criacao)["id"]
+        link = _api("GET", media_id, fields="permalink").get("permalink")
+        return media_id, link or f"https://www.instagram.com/stories/aprovamais.oab/{media_id}/"
 
     if len(urls) == 1:
         criacao = _criar_item(ig, image_url=urls[0], caption=post["legenda"])
