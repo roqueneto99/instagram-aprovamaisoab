@@ -1,9 +1,10 @@
 {
-  "status": "aprovado",
+  "status": "erro",
   "tipo": "story",
   "imagens": [
     "01.jpg"
   ],
   "legenda": "",
-  "agendado_para": "2026-12-15T08:00:00-03:00"
+  "agendado_para": "2026-12-15T08:00:00-03:00",
+  "erro": "17841437038080571/media_publish: The requested resource does not exist"
 }
