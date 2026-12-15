@@ -1,9 +1,12 @@
 {
-  "status": "aprovado",
+  "status": "publicado",
   "tipo": "story",
   "imagens": [
     "01.jpg"
   ],
   "legenda": "",
-  "agendado_para": "2026-12-15T08:00:00-03:00"
+  "agendado_para": "2026-12-15T08:00:00-03:00",
+  "media_id": "17919531921377685",
+  "link": "https://www.instagram.com/stories/aprovamais.oab/4052653937354545873",
+  "publicado_em": "2026-12-15T11:27:09+00:00"
 }
